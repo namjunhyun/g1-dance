@@ -118,6 +118,30 @@ Sim: 0 falls, 4.8 m walk after return, peak joint speed right after switching 2.
 
 ---
 
+## Code
+
+**Retargeting fixes** — [`scripts/bad/`](scripts/bad) (BAD order of application)
+
+| Step | Script | What it does |
+|---|---|---|
+| 1 | GVHMR → GMR | human 3D motion from video, retargeted to G1 (`unitree_g1`) |
+| 2 | `waist_bounce.py` | beat-synced waist bounce (slow ×1.5, fast ×2.5) |
+| 3 | `arm_ik.py` · `arm_collide.py` | re-solve 4 arm joints to elbow/wrist **positions**, G1 limits, torso-penetration penalty, multi-start |
+| 4 | `ground_fix.py` | remove GVHMR height drift — lowest foot on the floor |
+| 5 | `smooth_arms.py` | 3 Hz low-pass on arm joints |
+| 6 | `choreo_fix.py` | choreography details (16.5–22.5 s arm pose, wrist straight) |
+| 7 | `shoulder_couple.py` | shoulder shrug coupling (×0.6) |
+| 8 | `pad_standing.py` | standing pad before/after the dance |
+
+Also: `render_retarget.py` (MuJoCo kinematic render), `gvhmr_overlay.py` (skeleton overlay), `podium_motion.py`, `waist_amp.py`, `train.sh`.
+
+**REDRED & SONIC measurements** — [`scripts/redred/`](scripts/redred): `run_pipeline.sh`, `fix_arms.py`, `fix_balance.py`, `hop.py`, `chest_measure.py` (bounce realization), `sim_eval.sh`
+**Motion sanity check** — [`scripts/para/check_motion.py`](scripts/para/check_motion.py)
+
+Scripts are research code with absolute paths from the original machine — read before running.
+
+**Real-robot deployment** → [g1-dance-deploy](https://github.com/namjunhyun/g1-dance-deploy): numpy-only 50 Hz policy runtime on the Jetson Orin NX, policy export, FK path check, runbook.
+
 ## Stack
 GVHMR · GMR · BeyondMimic (whole_body_tracking) · SONIC · Isaac Lab · RSL-RL · MuJoCo · Unitree SDK2
 
