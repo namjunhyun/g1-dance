@@ -20,7 +20,7 @@ YouTube video ─► crop · un-mirror ─► GVHMR (human 3D motion) ─► GMR
 
 <p align="center">
 <img src="media/zerotwo_gvhmr.gif" height="300"/>
-<img src="media/zerotwo_mujoco.gif" height="300"/>
+<img src="media/zerotwo_sim2sim.gif" height="300"/>
 <img src="media/zerotwo_real.gif" height="300"/>
 </p>
 <p align="center"><sub>① human 3D joints recovered by GVHMR (395 frames) · ② tracking policy in MuJoCo · ③ the same policy on the real G1 (with harness)</sub></p>
